@@ -36,6 +36,12 @@ services:
         value: memory://
       - key: CELERY_TASK_ALWAYS_EAGER
         value: "True"
+      # One process keeps the in-memory cache (task ownership, summaries)
+      # consistent, while threads keep pages responsive during a Groq call.
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: WEB_THREADS
+        value: "4"
       # Seed the demo users/rooms/messages into the empty Neon database once.
       - key: LOAD_FIXTURES
         value: "1"

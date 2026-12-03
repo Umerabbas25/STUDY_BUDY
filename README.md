@@ -269,7 +269,9 @@ Neon PostgreSQL database. No credit card is required for either account.
 Celery runs in eager mode there (`CELERY_BROKER_URL=memory://`), because free
 Render compute cannot run a background worker. AI requests therefore execute
 inside the HTTP request; the Groq call is still isolated in a task function
-and completes well within gunicorn's 60-second timeout. On any paid host, set
+and completes well within gunicorn's 60-second timeout. The service runs one
+gunicorn process with four threads so the in-memory cache (task ownership and
+summaries) stays consistent while requests keep flowing. On any paid host, set
 a Redis broker and run the worker as usual to restore fully asynchronous jobs.
 
 ### 1. Create the database (Neon)
