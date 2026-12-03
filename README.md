@@ -1,7 +1,8 @@
 # StudyBud
 
 A production-shaped social learning platform built with Django 6, Django REST
-Framework, PostgreSQL, Celery, Redis, and Groq's Llama models.
+Framework, PostgreSQL, Celery, Redis, and Groq-hosted models
+(`openai/gpt-oss-20b`).
 
 Students create study rooms by topic, hold threaded discussions, follow topics
 and each other, and ask an AI assistant for summaries, reply suggestions, and
