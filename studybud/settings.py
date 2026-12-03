@@ -107,7 +107,7 @@ if DATABASE_URL:
     DATABASES['default'].setdefault('OPTIONS', {})
     DATABASES['default']['OPTIONS'].setdefault(
         'connect_timeout',
-        config('DB_CONNECT_TIMEOUT', default=5, cast=int),
+        config('DB_CONNECT_TIMEOUT', default=10, cast=int),
     )
 else:
     DATABASES = {
@@ -121,7 +121,9 @@ else:
             'CONN_MAX_AGE': config('DB_CONN_MAX_AGE', default=60, cast=int),
             'CONN_HEALTH_CHECKS': True,
             'OPTIONS': {
-                'connect_timeout': config('DB_CONNECT_TIMEOUT', default=5, cast=int),
+                # Neon (and other serverless Postgres) can take a few seconds
+                # to wake from scale-to-zero.
+                'connect_timeout': config('DB_CONNECT_TIMEOUT', default=10, cast=int),
             },
         }
     }

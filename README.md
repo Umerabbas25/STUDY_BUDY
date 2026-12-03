@@ -223,9 +223,9 @@ curl http://localhost:8000/api/tasks/<task_id>/ \
 python -m pytest
 ```
 
-The suite runs against a real PostgreSQL test database (it reads `DB_*` from
-`.env`) and uses eager Celery with mocked provider calls, so no Redis or
-worker is required. Coverage is enforced at 70% (currently ~88%).
+The suite runs against a real PostgreSQL test database (it reads `DATABASE_URL`
+or `DB_*` from `.env`) and uses eager Celery with mocked provider calls, so no
+Redis or worker is required. Coverage is enforced at 70% (currently ~88%).
 
 ```bash
 python -m pytest --cov=base --cov-report=html
@@ -282,6 +282,11 @@ a Redis broker and run the worker as usual to restore fully asynchronous jobs.
 
 Neon's free tier is permanent and scales to zero after 5 minutes of inactivity
 (the first query then wakes it, adding a second or two).
+
+To run host commands (`manage.py`, pytest) against the hosted database, put the
+same **direct** (non-pooled) URL in your local `.env` as `DATABASE_URL`. Docker
+Compose ignores `DATABASE_URL` and keeps using its local `db` container, so the
+two environments can coexist.
 
 ### 2. Deploy the web service (Render)
 
