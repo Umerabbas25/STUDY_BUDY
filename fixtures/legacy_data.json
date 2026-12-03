@@ -1,0 +1,710 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$zrVCoY7To8lEEXHqNKIi5Z$ewjHWnhA2bFQevc8IbABj0dVQxxCXiwP8EBzqYglEP4=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "umer",
+    "first_name": "",
+    "last_name": "",
+    "email": "umer@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-05-29T10:05:54.234Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$lp5BXZZ4iDULfG3oolDvQj$RlIKZodZ31BXdOencSEoACBz5+RLXG1mvhrA0oaUILc=",
+    "last_login": "2026-05-29T10:11:13.422Z",
+    "is_superuser": true,
+    "username": "umerabbas",
+    "first_name": "",
+    "last_name": "",
+    "email": "umerabbas@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-05-29T10:07:27.803Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$evz9RRpOe8412K8zpNcC9k$57qECOSBKLnNcsF/fD50p9MEmnDlG7EOEP72NO5YXak=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "umer_ali",
+    "first_name": "Umer",
+    "last_name": "Ali",
+    "email": "alex@studybud.io",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-01T10:23:34.921Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$PtXkXEdKYBw7rMSgdS5Bg8$pSiFkolAowJCHhCmxBwovWLr/qjoxCNcpP3rI9Gw+h8=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "adeel",
+    "first_name": "Adeel",
+    "last_name": "",
+    "email": "priya@studybud.io",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-01T10:23:36.242Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$UsiEpOmmBqUDiSFx7OBxxb$apKeDYpJfhhgKW8cqcVx8ie6XXMTEXkBi+6XD+WtRRY=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "markus_js",
+    "first_name": "Markus",
+    "last_name": "Weber",
+    "email": "markus@studybud.io",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-01T10:23:38.365Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$r37GChGX6514NMza35cUDt$xd13ht6j14rhaUlo9aa8V6DRMreu/Punf2N4Nh09FBk=",
+    "last_login": "2026-11-26T14:25:27.973Z",
+    "is_superuser": false,
+    "username": "sara_ux",
+    "first_name": "Sara",
+    "last_name": "Kim",
+    "email": "sara@studybud.io",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-01T10:23:40.010Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$KUB8E6VOAVWJYZhzLJ21ch$wRVeW/YpSbJabPiY3OzntCR32N0yNyG3amjoK9libqk=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "dev_omar",
+    "first_name": "Omar",
+    "last_name": "Hassan",
+    "email": "omar@studybud.io",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-01T10:23:42.582Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 9,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$ZQd1x6tdXjERNdxFf2fLxk$6U4kQgeX+dG3uuI2/wFH8lhJB82FFPQwbJudYg8IcdQ=",
+    "last_login": "2026-07-13T19:55:17.972Z",
+    "is_superuser": false,
+    "username": "muhammad",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-01T10:28:48.025Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 10,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$68Tpg9KsAj9Tnm1EzqXzAI$BQOUN5HIPrLO9SjCQ421FG1WMefYWSBmcb9uwnJtjmw=",
+    "last_login": "2026-06-01T10:33:23.043Z",
+    "is_superuser": false,
+    "username": "abbasumer",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-01T10:33:22.038Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 11,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$kZ960MCJzsKBSb5HRFyIfQ$TOauruENuDJ6TgKwkjOQgk++fgwwqDf+ap8G7QwEwxM=",
+    "last_login": "2026-06-01T10:55:52.626Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@studybud.io",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-06-01T10:54:40.601Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "base.topics",
+  "pk": 3,
+  "fields": {
+    "name": "Python",
+    "updated": "2026-06-01T10:23:43.828Z",
+    "created": "2026-06-01T10:23:43.828Z"
+  }
+},
+{
+  "model": "base.topics",
+  "pk": 4,
+  "fields": {
+    "name": "JavaScript",
+    "updated": "2026-06-01T10:23:43.836Z",
+    "created": "2026-06-01T10:23:43.836Z"
+  }
+},
+{
+  "model": "base.topics",
+  "pk": 5,
+  "fields": {
+    "name": "React",
+    "updated": "2026-06-01T10:23:43.842Z",
+    "created": "2026-06-01T10:23:43.842Z"
+  }
+},
+{
+  "model": "base.topics",
+  "pk": 6,
+  "fields": {
+    "name": "Django",
+    "updated": "2026-06-01T10:23:43.847Z",
+    "created": "2026-06-01T10:23:43.847Z"
+  }
+},
+{
+  "model": "base.topics",
+  "pk": 7,
+  "fields": {
+    "name": "Machine Learning",
+    "updated": "2026-06-01T10:23:43.852Z",
+    "created": "2026-06-01T10:23:43.852Z"
+  }
+},
+{
+  "model": "base.topics",
+  "pk": 8,
+  "fields": {
+    "name": "UI/UX Design",
+    "updated": "2026-06-01T10:23:43.857Z",
+    "created": "2026-06-01T10:23:43.857Z"
+  }
+},
+{
+  "model": "base.topics",
+  "pk": 9,
+  "fields": {
+    "name": "DevOps",
+    "updated": "2026-06-01T10:23:43.860Z",
+    "created": "2026-06-01T10:23:43.860Z"
+  }
+},
+{
+  "model": "base.topics",
+  "pk": 10,
+  "fields": {
+    "name": "Next.js",
+    "updated": "2026-06-01T10:23:43.865Z",
+    "created": "2026-06-01T10:23:43.865Z"
+  }
+},
+{
+  "model": "base.room",
+  "pk": 5,
+  "fields": {
+    "host": 4,
+    "topic": 3,
+    "name": "Python for Beginners",
+    "description": "A friendly room for those just starting out with Python. We cover variables, loops, functions, and more. Everyone is welcome!",
+    "updated": "2026-06-01T10:23:43.869Z",
+    "created": "2026-06-01T10:23:43.869Z"
+  }
+},
+{
+  "model": "base.room",
+  "pk": 6,
+  "fields": {
+    "host": 4,
+    "topic": 6,
+    "name": "Django REST Framework Deep Dive",
+    "description": "Advanced discussion on building powerful REST APIs with Django. We cover serializers, viewsets, authentication, and best practices.",
+    "updated": "2026-06-01T10:23:43.875Z",
+    "created": "2026-06-01T10:23:43.875Z"
+  }
+},
+{
+  "model": "base.room",
+  "pk": 7,
+  "fields": {
+    "host": 5,
+    "topic": 7,
+    "name": "Intro to Machine Learning with scikit-learn",
+    "description": "Let's explore machine learning together! We go through classification, regression, clustering and model evaluation in Python.",
+    "updated": "2026-06-01T10:23:43.879Z",
+    "created": "2026-06-01T10:23:43.879Z"
+  }
+},
+{
+  "model": "base.room",
+  "pk": 8,
+  "fields": {
+    "host": 6,
+    "topic": 4,
+    "name": "JavaScript ES2024 New Features",
+    "description": "Deep dive into the latest ECMAScript features. Discussion on new syntax, performance improvements, and practical use cases.",
+    "updated": "2026-06-01T10:23:43.884Z",
+    "created": "2026-06-01T10:23:43.884Z"
+  }
+},
+{
+  "model": "base.room",
+  "pk": 9,
+  "fields": {
+    "host": 6,
+    "topic": 5,
+    "name": "React Hooks and State Management",
+    "description": "Learn how to effectively use useState, useEffect, useContext, and build your own custom hooks. Redux vs Zustand comparison.",
+    "updated": "2026-06-01T10:23:43.890Z",
+    "created": "2026-06-01T10:23:43.890Z"
+  }
+},
+{
+  "model": "base.room",
+  "pk": 10,
+  "fields": {
+    "host": 7,
+    "topic": 8,
+    "name": "Figma to Code: Building Pixel-Perfect UIs",
+    "description": "How to translate Figma designs into clean, maintainable CSS and HTML. We look at Flexbox, Grid, and component-driven design.",
+    "updated": "2026-06-01T10:23:43.896Z",
+    "created": "2026-06-01T10:23:43.896Z"
+  }
+},
+{
+  "model": "base.room",
+  "pk": 11,
+  "fields": {
+    "host": 8,
+    "topic": 9,
+    "name": "Docker and Kubernetes for Developers",
+    "description": "Containerize your applications and learn to deploy with Kubernetes. From Dockerfile basics to CI/CD pipelines with GitHub Actions.",
+    "updated": "2026-06-01T10:23:43.900Z",
+    "created": "2026-06-01T10:23:43.901Z"
+  }
+},
+{
+  "model": "base.room",
+  "pk": 12,
+  "fields": {
+    "host": 7,
+    "topic": 10,
+    "name": "Building Full-Stack Apps with Next.js 14",
+    "description": "Explore App Router, Server Components, and server actions in Next.js 14. Learn how to build production-ready full-stack applications.",
+    "updated": "2026-06-01T10:23:43.904Z",
+    "created": "2026-06-01T10:23:43.906Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 3,
+  "fields": {
+    "user": 5,
+    "room": 5,
+    "body": "This room is super helpful! I just learned how list comprehensions work. Mind blown!",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.911Z",
+    "created": "2026-06-01T10:23:43.911Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 4,
+  "fields": {
+    "user": 6,
+    "room": 5,
+    "body": "Can someone explain the difference between *args and **kwargs? Still a bit confused.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.915Z",
+    "created": "2026-06-01T10:23:43.915Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 5,
+  "fields": {
+    "user": 4,
+    "room": 5,
+    "body": "@markus_js sure! *args collects extra positional arguments into a tuple, while **kwargs collects keyword arguments into a dict.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.923Z",
+    "created": "2026-06-01T10:23:43.923Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 6,
+  "fields": {
+    "user": 8,
+    "room": 5,
+    "body": "Great explanation! I struggled with this for weeks until it finally clicked for me.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.929Z",
+    "created": "2026-06-01T10:23:43.929Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 7,
+  "fields": {
+    "user": 5,
+    "room": 6,
+    "body": "The GenericViewSet vs ModelViewSet distinction was confusing me but this room cleared it up. Thanks!",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.934Z",
+    "created": "2026-06-01T10:23:43.934Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 8,
+  "fields": {
+    "user": 8,
+    "room": 6,
+    "body": "Can we talk about JWT authentication next? I always get confused about refresh token rotation.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.938Z",
+    "created": "2026-06-01T10:23:43.938Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 9,
+  "fields": {
+    "user": 4,
+    "room": 6,
+    "body": "Good idea @dev_omar! I will prepare a quick demo on SimpleJWT for the next session.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.944Z",
+    "created": "2026-06-01T10:23:43.944Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 10,
+  "fields": {
+    "user": 4,
+    "room": 7,
+    "body": "Really excited about this! Can we cover k-means clustering? I am building a recommendation engine.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.947Z",
+    "created": "2026-06-01T10:23:43.947Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 11,
+  "fields": {
+    "user": 7,
+    "room": 7,
+    "body": "k-means is great for that use case. Have you looked into DBSCAN for noisy datasets?",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.953Z",
+    "created": "2026-06-01T10:23:43.953Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 12,
+  "fields": {
+    "user": 5,
+    "room": 7,
+    "body": "Just ran my first logistic regression model. The accuracy was only 72%, any tips to improve?",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.958Z",
+    "created": "2026-06-01T10:23:43.958Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 13,
+  "fields": {
+    "user": 7,
+    "room": 8,
+    "body": "Optional chaining and nullish coalescing are absolute game changers for clean code!",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.963Z",
+    "created": "2026-06-01T10:23:43.963Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 14,
+  "fields": {
+    "user": 8,
+    "room": 8,
+    "body": "Agreed! Also, the new Array.at(-1) method is so much cleaner than arr[arr.length - 1]",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.966Z",
+    "created": "2026-06-01T10:23:43.966Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 15,
+  "fields": {
+    "user": 6,
+    "room": 8,
+    "body": "I just wish TypeScript adoption was faster, so many legacy codebases still using var",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.971Z",
+    "created": "2026-06-01T10:23:43.971Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 16,
+  "fields": {
+    "user": 4,
+    "room": 9,
+    "body": "Is there still a strong use case for Redux in 2024 or is Zustand the new standard?",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.976Z",
+    "created": "2026-06-01T10:23:43.976Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 17,
+  "fields": {
+    "user": 5,
+    "room": 9,
+    "body": "For large teams with complex state, Redux Toolkit is still solid. Zustand is better for smaller projects.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.981Z",
+    "created": "2026-06-01T10:23:43.981Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 18,
+  "fields": {
+    "user": 8,
+    "room": 9,
+    "body": "I switched from Redux to Jotai for my last project and never looked back. Much simpler mental model.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.985Z",
+    "created": "2026-06-01T10:23:43.986Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 19,
+  "fields": {
+    "user": 6,
+    "room": 10,
+    "body": "Figma auto-layout finally makes responsive design much easier to prototype!",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.990Z",
+    "created": "2026-06-01T10:23:43.990Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 20,
+  "fields": {
+    "user": 4,
+    "room": 10,
+    "body": "CSS Grid has gotten so powerful. I barely touch Flexbox anymore for page-level layouts.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:43.995Z",
+    "created": "2026-06-01T10:23:43.995Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 21,
+  "fields": {
+    "user": 8,
+    "room": 10,
+    "body": "The new CSS Container Queries are a total game-changer for truly component-level responsiveness.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:44.000Z",
+    "created": "2026-06-01T10:23:44.000Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 22,
+  "fields": {
+    "user": 5,
+    "room": 11,
+    "body": "Got my first Kubernetes cluster running locally with Minikube. It is complex but the docs are solid.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:44.006Z",
+    "created": "2026-06-01T10:23:44.006Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 23,
+  "fields": {
+    "user": 7,
+    "room": 11,
+    "body": "Docker Compose is still my go-to for local dev. Kube is overkill unless you really need it.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:44.011Z",
+    "created": "2026-06-01T10:23:44.011Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 24,
+  "fields": {
+    "user": 6,
+    "room": 11,
+    "body": "GitHub Actions for CI/CD is so seamless. Replaced my entire Jenkins setup in a weekend.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:44.016Z",
+    "created": "2026-06-01T10:23:44.016Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 25,
+  "fields": {
+    "user": 4,
+    "room": 12,
+    "body": "Server Actions in Next.js 14 feel like magic. No more writing separate API routes for simple mutations!",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:44.020Z",
+    "created": "2026-06-01T10:23:44.020Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 26,
+  "fields": {
+    "user": 8,
+    "room": 12,
+    "body": "The App Router took some getting used to but now I love it. Nested layouts are so clean.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:44.024Z",
+    "created": "2026-06-01T10:23:44.024Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 27,
+  "fields": {
+    "user": 5,
+    "room": 12,
+    "body": "How do you handle auth with Next.js 14? Is NextAuth still the recommended approach?",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:44.029Z",
+    "created": "2026-06-01T10:23:44.029Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 28,
+  "fields": {
+    "user": 7,
+    "room": 12,
+    "body": "I use Clerk for auth in Next.js. Super fast setup and handles all the edge cases for you.",
+    "reply_to": null,
+    "updated": "2026-06-01T10:23:44.034Z",
+    "created": "2026-06-01T10:23:44.034Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 29,
+  "fields": {
+    "user": 10,
+    "room": 5,
+    "body": "hello",
+    "reply_to": null,
+    "updated": "2026-06-01T10:42:53.494Z",
+    "created": "2026-06-01T10:42:53.494Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 30,
+  "fields": {
+    "user": 10,
+    "room": 6,
+    "body": "what is djnago",
+    "reply_to": null,
+    "updated": "2026-06-01T10:51:08.183Z",
+    "created": "2026-06-01T10:51:08.183Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 31,
+  "fields": {
+    "user": 4,
+    "room": 6,
+    "body": "Great question! Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design. It follows the MTV (Model-Template-View) pattern and comes with a powerful ORM, admin panel, and authentication system built in!",
+    "reply_to": 30,
+    "updated": "2026-06-01T10:52:30.820Z",
+    "created": "2026-06-01T10:52:30.821Z"
+  }
+},
+{
+  "model": "base.messages",
+  "pk": 32,
+  "fields": {
+    "user": 9,
+    "room": 6,
+    "body": "To add on what umer_ali said - Django also has great security features out of the box: CSRF protection, SQL injection prevention, XSS protection. It is used by Instagram, Pinterest, and Disqus at scale!",
+    "reply_to": 30,
+    "updated": "2026-06-01T10:52:30.837Z",
+    "created": "2026-06-01T10:52:30.837Z"
+  }
+}
+]

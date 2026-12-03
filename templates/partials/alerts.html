@@ -1,0 +1,13 @@
+{% if messages %}
+<div class="container alerts">
+  {% for message in messages %}
+  <div class="alert alert--{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% else %}info{% endif %}" role="status">
+    <svg class="icon" aria-hidden="true"><use href="#i-{% if message.tags == 'success' %}check{% elif message.tags == 'error' %}alert{% else %}compass{% endif %}"></use></svg>
+    <p>{{ message }}</p>
+    <button type="button" class="alert__close" aria-label="Dismiss">
+      <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

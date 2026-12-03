@@ -14,13 +14,13 @@ class UserSerializer(serializers.ModelSerializer):
         fields = ['id', 'username', 'first_name', 'last_name', 'email',
                   'follower_count', 'following_count', 'room_count']
 
-    def get_follower_count(self, obj):
+    def get_follower_count(self, obj) -> int:
         return obj.followers.count()
 
-    def get_following_count(self, obj):
+    def get_following_count(self, obj) -> int:
         return obj.following.count()
 
-    def get_room_count(self, obj):
+    def get_room_count(self, obj) -> int:
         return obj.room_set.count()
 
 
@@ -49,10 +49,10 @@ class TopicSerializer(serializers.ModelSerializer):
         model = Topics
         fields = ['id', 'name', 'room_count', 'follower_count', 'created']
 
-    def get_room_count(self, obj):
+    def get_room_count(self, obj) -> int:
         return obj.room_set.count()
 
-    def get_follower_count(self, obj):
+    def get_follower_count(self, obj) -> int:
         return obj.followers.count()
 
 
@@ -71,7 +71,7 @@ class RoomSerializer(serializers.ModelSerializer):
                   'message_count', 'created', 'updated']
         read_only_fields = ['id', 'host', 'created', 'updated']
 
-    def get_message_count(self, obj):
+    def get_message_count(self, obj) -> int:
         return obj.messages_set.count()
 
     def create(self, validated_data):
@@ -134,3 +134,16 @@ class TopicFollowSerializer(serializers.ModelSerializer):
         model = TopicFollow
         fields = ['id', 'user', 'topic', 'topic_id', 'created']
         read_only_fields = ['id', 'user', 'created']
+
+
+# ── API response envelopes ─────────────────────────────────────
+class FollowActionSerializer(serializers.Serializer):
+    status = serializers.CharField()
+    user = serializers.CharField()
+    follower_count = serializers.IntegerField()
+
+
+class SearchResponseSerializer(serializers.Serializer):
+    rooms = RoomSerializer(many=True)
+    topics = TopicSerializer(many=True)
+    users = UserSerializer(many=True)

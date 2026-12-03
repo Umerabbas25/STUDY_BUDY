@@ -1,0 +1,46 @@
+# Render Blueprint — free Docker web service + Neon PostgreSQL.
+#
+# 1. Create a free Neon project and copy its connection string.
+# 2. In Render, choose "New → Blueprint", connect this repository, and apply.
+# 3. When prompted, paste the Neon URL into DATABASE_URL and the Groq key into
+#    GROQ_API_KEY. Everything else is configured below.
+#
+# Celery runs eagerly in the web process because Render's free plan does not
+# include background workers. Requests still return quickly for non-AI pages;
+# AI calls take as long as the Groq request itself (well under the 60s limit).
+
+services:
+  - type: web
+    name: studybud
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health/
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      # Free Render Postgres expires after 30 days, so the database lives on
+      # Neon's permanent free tier. Paste the connection string in the
+      # dashboard after the first apply.
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      # No worker on the free plan: execute jobs inside the web process.
+      - key: CELERY_BROKER_URL
+        value: memory://
+      - key: CELERY_TASK_ALWAYS_EAGER
+        value: "True"
+      # Seed the demo users/rooms/messages into the empty Neon database once.
+      - key: LOAD_FIXTURES
+        value: "1"
+      # Render terminates TLS; cookies only travel over HTTPS.
+      - key: SESSION_COOKIE_SECURE
+        value: "True"
+      - key: CSRF_COOKIE_SECURE
+        value: "True"

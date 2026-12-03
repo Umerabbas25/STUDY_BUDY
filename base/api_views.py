@@ -1,30 +1,46 @@
 from rest_framework import viewsets, status, generics, filters
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated, AllowAny, IsAuthenticatedOrReadOnly
+from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
+from rest_framework_simplejwt.views import TokenObtainPairView
 from django.contrib.auth.models import User
 from django.db.models import Q
+from drf_spectacular.utils import extend_schema
 
+from .cache_utils import invalidate_home_cache
 from .models import Topics, Room, Messages, Follow, TopicFollow
 from .serializers import (
     UserSerializer, RegisterSerializer,
     TopicSerializer, RoomSerializer,
     MessageSerializer, ReplySerializer,
     FollowSerializer, TopicFollowSerializer,
+    FollowActionSerializer, SearchResponseSerializer,
 )
 from .permissions import IsHostOrReadOnly, IsOwnerOrReadOnly
 
 
 # ── Auth ───────────────────────────────────────────────────────
+class ThrottledTokenObtainPairView(TokenObtainPairView):
+    """POST /api/token/ — obtain a JWT access/refresh pair (rate limited)."""
+
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'auth'
+
+
+@extend_schema(tags=['auth'])
 class RegisterView(generics.CreateAPIView):
     """POST /api/register/ — Create a new user account."""
     queryset = User.objects.all()
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'auth'
 
 
 # ── Users ──────────────────────────────────────────────────────
+@extend_schema(tags=['users'])
 class UserViewSet(viewsets.ReadOnlyModelViewSet):
     """
     GET /api/users/       — list all users
@@ -67,6 +83,7 @@ class UserViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 # ── Topics ─────────────────────────────────────────────────────
+@extend_schema(tags=['topics'])
 class TopicViewSet(viewsets.ModelViewSet):
     """
     GET    /api/topics/       — list all topics
@@ -104,6 +121,7 @@ class TopicViewSet(viewsets.ModelViewSet):
 
 
 # ── Rooms ──────────────────────────────────────────────────────
+@extend_schema(tags=['rooms'])
 class RoomViewSet(viewsets.ModelViewSet):
     """
     GET    /api/rooms/       — list rooms (supports ?search=, ?topic=)
@@ -114,8 +132,18 @@ class RoomViewSet(viewsets.ModelViewSet):
     """
     queryset = Room.objects.all().select_related('host', 'topic').order_by('-created')
     serializer_class = RoomSerializer
-    filter_backends = [filters.SearchFilter]
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['name', 'description', 'topic__name', 'host__username']
+    ordering_fields = ['created', 'updated', 'name']
+    ordering = ['-created']
+
+    def perform_create(self, serializer):
+        serializer.save()
+        invalidate_home_cache()
+
+    def perform_destroy(self, instance):
+        instance.delete()
+        invalidate_home_cache()
 
     def get_permissions(self):
         if self.action in ['list', 'retrieve']:
@@ -141,6 +169,7 @@ class RoomViewSet(viewsets.ModelViewSet):
 
 
 # ── Messages ───────────────────────────────────────────────────
+@extend_schema(tags=['messages'])
 class MessageViewSet(viewsets.ModelViewSet):
     """
     GET    /api/messages/       — list messages
@@ -168,6 +197,11 @@ class MessageViewSet(viewsets.ModelViewSet):
 
 
 # ── Follow Users ───────────────────────────────────────────────
+@extend_schema(
+    tags=['users'],
+    request=None,
+    responses={200: FollowActionSerializer, 201: FollowActionSerializer},
+)
 class FollowUserView(APIView):
     """
     POST   /api/users/<id>/follow/ — follow a user
@@ -200,8 +234,23 @@ class FollowUserView(APIView):
             'follower_count': target.followers.count()
         }, status=status.HTTP_201_CREATED)
 
+    def delete(self, request, pk):
+        """Idempotently unfollow a user."""
+        try:
+            target = User.objects.get(pk=pk)
+        except User.DoesNotExist:
+            return Response({'error': 'User not found'}, status=404)
+
+        Follow.objects.filter(follower=request.user, following=target).delete()
+        return Response({
+            'status': 'unfollowed',
+            'user': target.username,
+            'follower_count': target.followers.count()
+        })
+
 
 # ── Search ─────────────────────────────────────────────────────
+@extend_schema(tags=['search'], responses=SearchResponseSerializer)
 class SearchView(APIView):
     """GET /api/search/?q=term — search rooms, topics, and users at once."""
     permission_classes = [AllowAny]

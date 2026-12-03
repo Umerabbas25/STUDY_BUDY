@@ -1,0 +1,38 @@
+{% load ui %}
+<article class="room-card">
+    <header class="room-card__head">
+        <a class="userline" href="{% url 'user-profile' room.host.id %}">
+            {% user_avatar room.host 'sm' %}
+            <span class="userline__meta">
+                <span class="userline__name">@{{ room.host.username }}</span>
+                <span class="userline__sub">{{ room.created|timesince }} ago</span>
+            </span>
+        </a>
+        {% if room.topic %}
+        <a class="chip" href="{% url 'home' %}?q={{ room.topic.name|urlencode }}">{{ room.topic.name }}</a>
+        {% endif %}
+    </header>
+
+    <h3 class="room-card__title">
+        <a href="{% url 'room' room.id %}">{{ room.name }}</a>
+    </h3>
+
+    {% if room.description %}
+    <p class="room-card__desc">{{ room.description|truncatechars:150 }}</p>
+    {% endif %}
+
+    <footer class="room-card__foot">
+        <span class="meta">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
+            {{ room.member_count }} member{{ room.member_count|pluralize }}
+        </span>
+        <span class="meta">
+            <svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg>
+            {{ room.message_count }} message{{ room.message_count|pluralize }}
+        </span>
+        <a class="room-card__join" href="{% url 'room' room.id %}">
+            Open room
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+    </footer>
+</article>

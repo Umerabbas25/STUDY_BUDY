@@ -22,6 +22,14 @@ venv.bak/
 # Static files
 staticfiles/
 
+# Tests / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+schema.yml
+
 # IDEs and Editors
 .vscode/
 .idea/

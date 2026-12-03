@@ -1,32 +1,113 @@
-<header class="header">
-    <div class="header__logo">
-        <a href="/">
-            <h1><svg style="width: 20px; margin-right: 5px; fill: var(--color-main);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg> StudyBud</h1>
+{% load ui %}
+<header class="topbar" id="topbar">
+    <div class="container topbar__inner">
+        <a class="brand" href="{% url 'home' %}" aria-label="StudyBud home">
+            <span class="brand__mark">
+                <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+            </span>
+            <span class="brand__name">Study<em>Bud</em></span>
         </a>
+
+        <form class="searchbox" role="search" action="{% url 'home' %}" method="get">
+            <svg class="icon searchbox__icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search rooms, topics, hosts…" aria-label="Search study rooms">
+            {% if request.GET.q %}
+            <a class="searchbox__clear" href="{% url 'home' %}" aria-label="Clear search">
+                <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+            </a>
+            {% endif %}
+        </form>
+
+        <nav class="topbar__nav" aria-label="Main">
+            <a class="navlink" href="{% url 'home' %}">
+                <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg>
+                <span>Explore</span>
+            </a>
+
+            {% if user.is_authenticated %}
+            <a class="btn btn--primary btn--sm topbar__cta" href="{% url 'create-room' %}">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                Create room
+            </a>
+
+            <div class="usermenu" id="usermenu">
+                <button type="button" class="usermenu__btn" id="usermenu-toggle" aria-expanded="false" aria-haspopup="true">
+                    {% user_avatar user 'sm' %}
+                    <span class="usermenu__name">@{{ user.username }}</span>
+                    <svg class="icon usermenu__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                </button>
+
+                <div class="usermenu__panel" id="usermenu-panel" hidden>
+                    <div class="usermenu__head">
+                        {% user_avatar user 'md' %}
+                        <div>
+                            <strong>@{{ user.username }}</strong>
+                            <span>Signed in</span>
+                        </div>
+                    </div>
+                    <div class="usermenu__links">
+                        <a href="{% url 'user-profile' user.id %}">
+                            <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+                            My profile
+                        </a>
+                        <a href="{% url 'create-room' %}">
+                            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                            Create a room
+                        </a>
+                        <div class="usermenu__sep"></div>
+                        <a class="is-danger" href="{% url 'logout' %}">
+                            <svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>
+                            Log out
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <a class="navlink navlink--ghost" href="{% url 'login' %}">Log in</a>
+            <a class="btn btn--primary btn--sm topbar__cta" href="{% url 'register' %}">Sign up</a>
+            {% endif %}
+
+            <button type="button" class="iconbtn topbar__burger" id="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+                <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+            </button>
+        </nav>
     </div>
 
-    <form class="header__search" method="GET" action="/">
-        <label>
-            <svg style="width: 15px; margin-right: 5px; fill: var(--color-dark-light);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
-            <input name="q" placeholder="Search for rooms" />
-        </label>
-    </form>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+        <div class="container mobile-nav__inner">
+            <form class="searchbox searchbox--mobile" role="search" action="{% url 'home' %}" method="get">
+                <svg class="icon searchbox__icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search study rooms…" aria-label="Search study rooms">
+            </form>
 
-    <div class="header__menu">
-        {% if request.user.is_authenticated %}
-        <div class="avatar avatar--small">
-            <img src="https://ui-avatars.com/api/?name={{request.user.username}}&background=random" />
+            <a class="mobile-nav__link" href="{% url 'home' %}">
+                <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg>
+                Explore rooms
+            </a>
+
+            {% if user.is_authenticated %}
+            <a class="mobile-nav__link" href="{% url 'user-profile' user.id %}">
+                <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+                @{{ user.username }}
+            </a>
+            <a class="mobile-nav__link" href="{% url 'create-room' %}">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                Create a room
+            </a>
+            <a class="mobile-nav__link is-danger" href="{% url 'logout' %}">
+                <svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>
+                Log out
+            </a>
+            {% else %}
+            <a class="mobile-nav__link" href="{% url 'login' %}">
+                <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                Log in
+            </a>
+            <a class="mobile-nav__link" href="{% url 'register' %}">
+                <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+                Create an account
+            </a>
+            {% endif %}
         </div>
-        <p>@{{request.user.username}}</p>
-        <a href="{% url 'logout' %}" style="margin-left: 1rem;">
-            <svg style="width: 25px; fill: var(--color-light-gray);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"/></svg>
-            Logout
-        </a>
-        {% else %}
-        <a href="{% url 'login' %}">
-            <svg style="width: 25px; fill: var(--color-light-gray);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M399 384.2C376.9 345.8 335.4 320 288 320H224c-47.4 0-88.9 25.8-111 64.2c35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"/></svg>
-            Login
-        </a>
-        {% endif %}
     </div>
 </header>

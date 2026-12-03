@@ -11,6 +11,13 @@ class Topics(models.Model):
         return self.name
     
 
+def get_or_create_topic(name: str) -> Topics:
+    """Reuse a topic case-insensitively, creating it when it does not exist."""
+    name = name.strip()
+    topic = Topics.objects.filter(name__iexact=name).first()
+    return topic or Topics.objects.create(name=name)
+
+
 class Room(models.Model):
     host = models.ForeignKey(User,on_delete=models.CASCADE)
     topic =  models.ForeignKey(Topics,on_delete=models.SET_NULL, null=True)

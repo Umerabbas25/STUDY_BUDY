@@ -1,0 +1,45 @@
+{% load ui %}
+<section class="panel topics-panel" aria-label="Browse topics">
+    <div class="panel__head">
+        <h2 class="panel__title">Topics</h2>
+        <span class="counter">{{ topics|length }}</span>
+    </div>
+
+    <ul class="topic-list">
+        <li>
+            <a class="topic {% if not active_query %}is-active{% endif %}" href="{% url 'home' %}">
+                <span class="topic__dot topic__dot--all"></span>
+                <span class="topic__name">All rooms</span>
+                <span class="topic__count">{{ total_rooms }}</span>
+            </a>
+        </li>
+
+        {% for topic in topics %}
+        <li class="topic-list__item">
+            <a class="topic {% if active_query == topic.name %}is-active{% endif %}" href="{% url 'home' %}?q={{ topic.name|urlencode }}">
+                <span class="topic__dot"></span>
+                <span class="topic__name">{{ topic.name }}</span>
+                <span class="topic__count">{{ topic.room_count }}</span>
+            </a>
+
+            {% if user.is_authenticated %}
+                {% if topic.id in followed_topic_ids %}
+                <a class="follow is-on" href="{% url 'follow-topic' topic.id %}?next={{ request.path }}" title="Unfollow {{ topic.name }}" aria-label="Unfollow {{ topic.name }}">
+                    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                </a>
+                {% else %}
+                <a class="follow" href="{% url 'follow-topic' topic.id %}?next={{ request.path }}" title="Follow {{ topic.name }}" aria-label="Follow {{ topic.name }}">
+                    <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                </a>
+                {% endif %}
+            {% else %}
+            <a class="follow" href="{% url 'login' %}" title="Log in to follow {{ topic.name }}" aria-label="Log in to follow {{ topic.name }}">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            </a>
+            {% endif %}
+        </li>
+        {% empty %}
+        <li class="topic-list__empty">No topics yet.</li>
+        {% endfor %}
+    </ul>
+</section>
